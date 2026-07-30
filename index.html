@@ -493,7 +493,8 @@ function renderTop(){
   el("me").textContent=me.who;
   if(document.activeElement!==el("edd"))el("edd").value=doc.edd;
   const days=Math.round((new Date(doc.edd+"T00:00:00")-new Date(new Date().toDateString()))/86400000);
-  const w=40-Math.floor(days/7),rem=((days%7)+7)%7;
+  const elapsed=280-days;                 // 임신 경과일 (예정일 = 40주 0일 = 280일 기준)
+  const w=Math.floor(elapsed/7),rem=((elapsed%7)+7)%7;
   el("dday").textContent=days>=0?"D-"+days:"D+"+Math.abs(days);
   el("wk").textContent=days>=0?"임신 "+w+"주 "+rem+"일차":"출산 후 "+Math.abs(days)+"일";
   el("mk").style.left=Math.max(0,Math.min(100,(w-30)/10*100))+"%";
