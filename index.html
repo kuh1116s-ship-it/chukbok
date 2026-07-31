@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#EDF1EC">
 <title>축복이의 출산 준비 체크리스트</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 :root{
@@ -229,13 +230,17 @@ footer{margin-top:26px;font-size:11.5px;color:var(--muted);font-weight:300;text-
    ① 여기 두 줄만 본인 값으로 바꾸세요
    Supabase 대시보드 → Project Settings → API 에서 복사
    ============================================================ */
-const SUPABASE_URL      = "https://xuqtumjbbqlwnyhwizbw.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1cXR1bWpiYnFsd255aHdpemJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzODQ5NDcsImV4cCI6MjEwMDk2MDk0N30.idyNHwhXlFIgV__FAqQaaAZG7FLA2KVJZJ7kDIapA2k";
+/* ============================================================
+   Supabase 설정은 이제 옆에 있는 config.js 파일에서 읽습니다.
+   이 파일(index.html)에는 URL·키를 적지 않습니다 — config.js 만 고치면 됩니다.
+   ============================================================ */
+const SUPABASE_URL      = window.SUPABASE_URL      || "";
+const SUPABASE_ANON_KEY = window.SUPABASE_ANON_KEY || "";
 
 /* 우리 가족 방 — 화면에 안 보이고 URL에도 안 나옵니다.
    가족만 쓰는 고정 방이라 코드를 코드 안에 박아 둡니다.
    (16자 이상이어야 DB 보안정책을 통과합니다. 그대로 두셔도 되고 바꾸셔도 됩니다.) */
-const ROOM = "chukbok-fam-4b91c7e2d5";
+const ROOM = window.ROOM || "chukbok-fam-4b91c7e2d5";
 /* ============================================================ */
 
 const DATA=[
@@ -760,10 +765,11 @@ async function start(){
 }
 
 (function boot(){
-  const ok=SUPABASE_URL.indexOf("여기에")===-1&&SUPABASE_ANON_KEY.indexOf("여기에")===-1;
+  const ok=SUPABASE_URL && SUPABASE_ANON_KEY
+        && SUPABASE_URL.indexOf("여기에")===-1;
   if(!ok){
     el("cfgwarn").hidden=false;
-    el("cfgwarn").textContent="설정이 아직 비어 있습니다. index.html 안의 SUPABASE_URL 과 SUPABASE_ANON_KEY 두 줄을 본인 프로젝트 값으로 바꿔 주세요.";
+    el("cfgwarn").textContent="config.js 파일이 없거나 값이 비어 있습니다. index.html 옆에 config.js 를 두고 SUPABASE_URL 과 SUPABASE_ANON_KEY 를 채워 주세요.";
     return;
   }
   try{
